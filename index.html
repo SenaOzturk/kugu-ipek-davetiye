@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<script>
+/* ============================================================
+   DAVETİYE BİLGİLERİ: yalnızca burayı değiştirin.
+   Henüz belli olmayanları "" (boş) bırakın; ekranda zarif bir
+   "yakında" metni görünür ya da ilgili bölüm gizlenir.
+   ============================================================ */
+const DAVET = {
+  gelin: "Sena",
+  damat: "Alperen",
+
+  tarih: "",                 // GG.AA.YYYY   örnek yazım: "05.09.2027"
+  saat:  "",                 // SS:DD        örnek yazım: "19:30"
+
+  mekan: "",                 // Mekân adı
+  adres: "",                 // Açık adres (harita ve yol tarifi bunu kullanır)
+
+  gelinAilesi: "",           // Sena'nın ailesi
+  damatAilesi: "",           // Alperen'in ailesi
+
+  davetMetni: "Ailelerimizle birlikte, bu özel günümüzde sizi de aramızda görmekten mutluluk duyarız.",
+
+  program: [                 // Saat boşsa yanında "yakında" yazar
+    { saat: "", baslik: "Nikâh" },
+    { saat: "", baslik: "Kokteyl" },
+    { saat: "", baslik: "Kutlama" }
+  ],
+
+  whatsapp: "",              // Yanıtların geleceği numara: "05XX XXX XX XX"
+  muzik: "",                 // Telifsiz mp3: "muzik/sarki.mp3"
+
+  fotograflar: [             // Boşsa bölüm gizlenir
+    // { src: "img/foto-1.webp", aciklama: "Fotoğrafın kısa tarifi" },
+  ],
+
+  hediye: { hesapSahibi: "", iban: "" },   // Boşsa bölüm gizlenir
+
+  kapanis: "Sizi aramızda görmek en güzel hediyemiz."
+};
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sena & Alperen Evleniyor</title>
+<meta name="description" content="Bu özel günümüzde sizi de aramızda görmekten mutluluk duyarız.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#A9B19A">
+<!-- WhatsApp önizlemesi tam adres ister. Site taşınırsa og:image ve og:url değişmeli. -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Sena &amp; Alperen Evleniyor">
+<meta property="og:description" content="Bu özel günümüzde sizi de aramızda görmekten mutluluk duyarız.">
+<meta property="og:image" content="https://senaozturk.github.io/kugu-ipek-davetiye/img/kapak.jpg">
+<meta property="og:url" content="https://senaozturk.github.io/kugu-ipek-davetiye/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/muhur.webp" type="image/webp">
+<link rel="preload" as="image" href="img/kapi-sol.webp">
+<link rel="preload" as="image" href="img/kapi-sag.webp">
+<link rel="preload" as="font" type="font/woff2" href="fonts/bodoni-moda.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/cormorant.woff2" crossorigin>
+<style>
+@font-face{font-family:"Bodoni Moda";src:url(fonts/bodoni-moda.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant.woff2) format("woff2");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Cormorant Garamond";src:url(fonts/cormorant-italic.woff2) format("woff2");font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:"Pinyon Script";src:url(fonts/pinyon.woff2) format("woff2");font-display:swap}
+:root{
+  --adacayi:#A9B19A;--koyu:#6F7862;--fildisi:#F4EEE4;--inci:#FBF8F2;--altin:#C6A875;--metin:#4A4A3F;
+  --baslik:"Bodoni Moda","Didot","Bodoni 72",serif;--govde:"Cormorant Garamond",Georgia,serif;--el:"Pinyon Script",cursive;
+  --yavas:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--adacayi)}
+body{font:500 21px/1.42 var(--govde);color:var(--metin);font-feature-settings:"lnum";-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit;font-feature-settings:inherit}
+img{display:block}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--metin);outline-offset:3px;box-shadow:0 0 0 3px var(--inci)}
+
+/* ---------- Sabit zemin ---------- */
+.zemin,.sahne{position:fixed;top:0;bottom:0;left:0;right:0;margin:auto;overflow:hidden}
+.zemin{background:radial-gradient(120% 70% at 25% 12%,var(--inci),transparent 70%),var(--fildisi)}
+.kemer{position:absolute;inset:max(14px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));border:1.5px solid var(--altin);border-radius:50% 50% 6px 6px/96px 96px 6px 6px}
+.kemer::after{content:"";position:absolute;inset:5px;border:1px solid var(--altin);opacity:.45;border-radius:50% 50% 3px 3px/92px 92px 3px 3px}
+.kose{position:absolute;width:88px;height:auto}
+.kose.as{left:0;bottom:0}.kose.ad{right:0;bottom:0;transform:scaleX(-1)}
+.kose.us{left:0;top:0;width:66px;transform:scaleY(-1)}.kose.ud{right:0;top:0;width:66px;transform:scale(-1)}
+
+/* ---------- Kaydırılan içerik ---------- */
+.kaydir{position:fixed;inset:0;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  -webkit-mask:linear-gradient(transparent 38px,#000 104px,#000 calc(100% - 92px),transparent calc(100% - 44px));
+          mask:linear-gradient(transparent 38px,#000 104px,#000 calc(100% - 92px),transparent calc(100% - 44px))}
+.kaydir:focus-visible{outline:none;box-shadow:none}
+.bolum{min-height:100vh;min-height:100svh;max-width:430px;margin:auto;padding:112px 42px 104px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+h1,h2{font-family:var(--baslik);font-weight:400;text-wrap:balance}
+h2{font-size:34px;line-height:1.15;margin-bottom:22px}
+.ve{font-family:var(--el);font-weight:400;display:block}
+p{text-wrap:pretty}
+.yakinda{font-style:italic}
+.susleme{display:block;margin:0 auto 20px;color:var(--altin)}
+
+.isimler h1{font-size:clamp(58px,17.5vw,74px);line-height:1.04}
+.isimler h1 .ve{font-size:46px;line-height:1.1;margin:2px 0 4px}
+.isimler .kugu{width:min(258px,66vw);height:auto;margin-top:26px}
+.asagi{margin-top:18px;font-style:italic;font-size:19px}
+
+.davet p.metin{font-size:26px;line-height:1.4}
+.aileler{display:grid;gap:18px;margin-top:30px;width:100%}
+.aileler dt{font-style:italic;font-size:19px}
+.aileler dd{margin:0;font-family:var(--baslik);font-size:23px;line-height:1.3;overflow-wrap:anywhere}
+
+.madalyon{position:relative;width:min(276px,100%);aspect-ratio:1;display:grid;place-content:center;margin-bottom:18px}
+.madalyon img{position:absolute;inset:0;width:100%;height:100%}
+.madalyon>div{position:relative;font-family:var(--baslik);line-height:1.1}
+.madalyon .gun{font-size:74px;line-height:1}
+.madalyon .ay{font-size:26px;margin-top:4px}
+.madalyon .yil{font-size:21px;margin-top:4px}
+.madalyon .bos{font-size:27px;line-height:1.3}
+.gunsaat{font-size:24px;margin-bottom:22px}
+
+.dugme{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:8px 28px;border-radius:99px;border:1.5px solid var(--altin);background:var(--inci);color:var(--metin);font-size:21px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;touch-action:manipulation;box-shadow:0 5px 14px -6px rgba(74,74,63,.45);transition:transform .25s var(--yavas)}
+.dugme:active{transform:scale(.97)}
+@media(hover:hover){.dugme:hover{transform:translateY(-2px)}}
+
+.harita{width:min(276px,100%);height:clamp(210px,34vh,300px);border-radius:138px 138px 8px 8px;border:1.5px solid var(--altin);padding:6px;margin-bottom:20px;background:var(--inci)}
+.harita>*{width:100%;height:100%;border:0;border-radius:131px 131px 4px 4px;display:block}
+.harita .bos{background:linear-gradient(#c3c9b7,var(--adacayi));display:grid;place-items:center}
+.konum h3{font:400 25px/1.25 var(--baslik)}
+.konum h3+p{margin-top:8px}
+.alan,.dugme,.secim label{scroll-margin:150px 0 120px}
+.konum address{font-style:normal;margin:8px 0 20px;overflow-wrap:anywhere}
+
+.sayac{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;width:100%;gap:16px}
+.sayac div{position:relative}
+.sayac div+div::before{content:"";position:absolute;left:-10.5px;top:19px;width:5px;height:5px;border-radius:50%;background:var(--altin)}
+.sayac b{display:block;font:400 36px/1.2 var(--baslik);font-variant-numeric:tabular-nums}
+.sayac span{font-size:18px}
+.sayacmesaj{font-size:25px;line-height:1.4}
+
+.akis{list-style:none;padding:6px 0;position:relative;display:grid;gap:34px;width:100%}
+.akis::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--altin)}
+.akis li{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;position:relative}
+.akis li::before{content:"";position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff,var(--inci) 35%,#DDD0B8 75%,#A8967A)}
+.akis .s{text-align:right;font:400 25px/1.2 var(--baslik)}
+.akis .s.yakinda{font:italic 500 20px/1.2 var(--govde)}
+.akis .b{text-align:left;font-size:23px;line-height:1.2;overflow-wrap:anywhere}
+
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.galeri button{padding:0;border:1px solid var(--altin);background:var(--inci);aspect-ratio:3/4;border-radius:70px 70px 5px 5px;overflow:hidden;cursor:zoom-in}
+.galeri button:nth-child(4n+2),.galeri button:nth-child(4n+3){border-radius:5px 5px 70px 70px}
+.galeri img{width:100%;height:100%;object-fit:cover}
+dialog{border:0;padding:0;background:none;max-width:none;max-height:none;width:100%;height:100%;color:var(--inci)}
+dialog::backdrop{background:rgba(58,62,50,.95)}
+dialog[open]{display:grid;place-items:center}
+dialog img{max-width:min(92vw,900px);max-height:78vh;border-radius:4px}
+dialog button{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));width:52px;height:52px;border-radius:50%;border:1.5px solid var(--altin);background:var(--inci);color:var(--metin);font-size:26px;line-height:1;cursor:pointer}
+dialog .kapat{font-size:36px;left:calc(50% - 26px)}dialog .once{left:20px}dialog .sonra{right:20px}
+
+form{width:100%;display:grid;gap:12px;text-align:left}
+.katilim h2{margin-bottom:14px}
+label,legend{font-size:19px;font-weight:600;line-height:1.3;padding:0}
+fieldset{border:0;padding:0;min-width:0}
+.alan{width:100%;min-height:48px;padding:8px 14px;border:1.5px solid var(--koyu);border-radius:8px;background:var(--inci);display:block;margin-top:3px}
+textarea.alan{height:78px;resize:none}
+.secim{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:3px}
+.secim label{position:relative;display:grid;place-items:center;min-height:48px;border:1.5px solid var(--koyu);border-radius:8px;background:var(--inci);cursor:pointer;text-align:center}
+.secim input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.secim label:has(:checked){background:var(--metin);color:var(--inci);border-color:var(--metin)}
+.secim label:has(:focus-visible){outline:3px solid var(--metin);outline-offset:3px}
+.hata{color:#8A2F24;font-size:18px;font-weight:600;line-height:1.25;margin-top:3px}
+form .dugme{justify-self:center;margin-top:4px}
+.bilgi{text-align:center;font-size:18px;line-height:1.3}
+
+.hediye .iban{font:400 22px/1.45 var(--baslik);margin:10px 0 20px;text-wrap:balance}
+.durum{min-height:30px;margin-top:10px;font-size:19px}
+.kapanis .kugu{width:min(220px,56vw);height:auto;margin-bottom:24px}
+.kapanis .soz{font-size:27px;line-height:1.35;margin-bottom:22px}
+.kapanis .imza{font:400 32px/1.2 var(--baslik)}
+.kapanis .imza .ve{display:inline;font-size:30px;padding:0 4px}
+.kapanis .t{margin-top:10px}
+
+/* beliriş */
+.js .belir{opacity:0;transform:translateY(22px);transition:opacity 1.1s var(--yavas),transform 1.1s var(--yavas)}
+.js .belir.gorundu{opacity:1;transform:none}
+.js .belir:nth-child(2){transition-delay:.12s}.js .belir:nth-child(3){transition-delay:.24s}.js .belir:nth-child(n+4){transition-delay:.34s}
+.js .isimler [data-isim]{opacity:0;transform:translateY(18px) scale(.96)}
+.js.aciliyor .isimler [data-isim],.js.acik .isimler [data-isim]{opacity:1;transform:none;transition:opacity 1.2s var(--yavas) calc(1.35s + var(--i)*.16s),transform 1.4s var(--yavas) calc(1.35s + var(--i)*.16s)}
+
+.muzik{position:fixed;z-index:5;right:max(16px,calc(50% - 215px + 16px));bottom:max(16px,env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1.5px solid var(--altin);background:var(--inci);color:var(--metin);display:grid;place-items:center;cursor:pointer;padding:0}
+.muzik .cizgi{opacity:0}.muzik[aria-pressed=false] .cizgi{opacity:1}
+
+/* ---------- Kapı ---------- */
+html:not(.js) .sahne{display:none}
+.sahne{z-index:10;container-type:size;perspective:1300px;cursor:pointer;background:none}
+.ic{--h:max(100cqh,177.78cqw);position:absolute;inset:0;perspective:1300px}
+.kanat{position:absolute;top:0;bottom:0;width:calc(50% + .4px);overflow:hidden;backface-visibility:hidden;will-change:transform;background:var(--adacayi)}
+.kanat.sol{left:0;transform-origin:0 50%}.kanat.sag{right:0;transform-origin:100% 50%}
+.kanat img{position:absolute;top:calc(50% - var(--h)/2);height:var(--h);width:calc(var(--h)*.28125);max-width:none}
+.kanat.sol img{right:0}.kanat.sag img{left:0}
+.kanat i{position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,transparent,#33382a)}
+.kanat.sag i{transform:scaleX(-1)}
+.muhur{--b:calc(var(--h)*.134);position:absolute;left:50%;top:calc(50% + var(--h)*.076);width:var(--b);height:var(--b);margin:calc(var(--b)/-2) 0 0 calc(var(--b)/-2);will-change:transform,opacity}
+.muhur img{width:100%;height:100%}
+.muhur b{position:absolute;inset:-45%;border-radius:50%;opacity:0;background:radial-gradient(circle,rgba(255,250,232,.95),rgba(255,240,205,.5) 38%,transparent 68%)}
+.halka{position:absolute;left:50%;top:calc(50% + var(--h)*.076);width:120px;height:120px;margin:-60px;border-radius:50%;border:1.5px solid #FBF8F2;opacity:0;pointer-events:none}
+.ac{position:absolute;left:50%;bottom:max(9cqh,34px);transform:translateX(-50%);white-space:nowrap}
+.ac .dugme{font-size:23px;min-height:56px;padding:8px 34px}
+.su{position:absolute;left:50%;top:50%;width:250px;height:70px;margin:-35px 0 0 -125px;border:1.2px solid #FBF8F2;border-radius:50%;opacity:0;animation:su 4.8s linear infinite}
+.su:nth-child(2){animation-delay:-1.6s}.su:nth-child(3){animation-delay:-3.2s}
+@keyframes su{0%{transform:scale(.7);opacity:0}25%{opacity:.75}100%{transform:scale(1.35);opacity:0}}
+.tuyler{position:absolute;inset:0;pointer-events:none}
+.tuyler img{position:absolute;opacity:0;width:44px;height:auto}
+.aciliyor .sahne{cursor:default}
+.aciliyor .muhur{animation:coz 1.35s ease-in-out both}
+.aciliyor .muhur b{animation:parla 1.2s ease-out both}
+.aciliyor .halka{animation:yay 1.9s ease-out both calc(.35s + var(--i)*.22s)}
+.aciliyor .kanat{animation:sol 2.1s cubic-bezier(.6,.02,.24,1) .9s both}
+.aciliyor .kanat.sag{animation-name:sag}
+.aciliyor .kanat i{animation:golge 2.1s ease-in .9s both}
+.aciliyor .ac{animation:sil .45s ease-out both}
+.aciliyor .tuyler img{animation:suzul 2.3s ease-in-out both calc(.9s + var(--i)*.09s)}
+@keyframes coz{0%{transform:none;opacity:1}30%{transform:scale(1.07) rotate(8deg);opacity:1}70%{opacity:1}100%{transform:scale(.72) rotate(200deg);opacity:0}}
+@keyframes parla{0%{opacity:0;transform:scale(.6)}45%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.3)}}
+@keyframes yay{0%{transform:scale(.5);opacity:0}15%{opacity:.85}100%{transform:scale(7);opacity:0}}
+@keyframes sol{to{transform:rotateY(94deg)}}
+@keyframes sag{to{transform:rotateY(-94deg)}}
+@keyframes golge{to{opacity:.55}}
+@keyframes sil{to{opacity:0}}
+@keyframes suzul{0%{opacity:0;transform:translate(0,-30px) rotate(var(--r))}20%{opacity:1}55%{transform:translate(var(--x),110px) rotate(calc(var(--r) + 50deg))}80%{opacity:.9}100%{opacity:0;transform:translate(calc(var(--x)*-.3),240px) rotate(calc(var(--r) - 15deg))}}
+.sade .sahne{opacity:0;transition:opacity .35s linear}
+
+@media(min-width:600px){
+  .zemin,.sahne{width:430px}
+  .zemin{box-shadow:0 0 60px rgba(60,64,48,.35)}
+  body::before{content:"";position:fixed;inset:0;background:radial-gradient(90% 90% at 30% 10%,#bcc3af,var(--adacayi) 60%,#98a188)}
+}
+@media(max-width:350px){.bolum{padding-inline:32px}.sayac{gap:10px}.sayac b{font-size:30px}h2{font-size:30px}}
+@media(max-height:700px){.isimler .kugu{width:190px;margin-top:14px}.asagi{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .sade .sahne{transition:opacity .35s linear!important}
+  .su{opacity:.5}.su:nth-child(2){transform:scale(.75)}.su:nth-child(3){transform:scale(1.25)}
+  .js .belir,.js .isimler [data-isim]{opacity:1;transform:none}
+}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<div class="zemin" aria-hidden="true">
+  <img class="kose us" src="img/kanat.webp" alt="" width="300" height="740"><img class="kose ud" src="img/kanat.webp" alt="" width="300" height="740">
+  <img class="kose as" src="img/kanat.webp" alt="" width="300" height="740"><img class="kose ad" src="img/kanat.webp" alt="" width="300" height="740">
+  <div class="kemer"></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-tuy" viewBox="0 0 160 30"><g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"><path d="M2 15H46M114 15H158M50 17C68 21 94 18 112 9"/><path d="M58 18C66 8 88 3 112 9C100 23 76 27 58 18Z"/><path d="M66 19l8-9M74 19.500l9-12M83 19l9-12.500M92 17l8-10M70 19l7 4M79 19.500l7 3M89 18l6 2.500"/></g><circle cx="48" cy="15" r="2.500" fill="currentColor"/></symbol>
+  <symbol id="s-halka" viewBox="0 0 160 30"><g fill="none" stroke="currentColor" stroke-width="1.200"><ellipse cx="80" cy="15" rx="16" ry="4"/><ellipse cx="80" cy="15" rx="34" ry="8" opacity=".8"/><ellipse cx="80" cy="15" rx="54" ry="11.500" opacity=".55"/><ellipse cx="80" cy="15" rx="76" ry="14" opacity=".3"/></g><circle cx="80" cy="14" r="4" fill="currentColor"/></symbol>
+</svg>
+
+<main class="kaydir" id="kaydir" tabindex="-1">
+  <section class="bolum isimler" aria-label="İsimler">
+    <h1 id="ad" tabindex="-1"><span data-isim style="--i:0;display:block" data-v="gelin">Sena</span><span class="ve" data-isim style="--i:1">ve</span><span data-isim style="--i:2;display:block" data-v="damat">Alperen</span></h1>
+    <img class="kugu" data-isim style="--i:3" src="img/kugular.webp" width="720" height="888" alt="Boyunlarıyla kalp oluşturan iki fildişi kuğu">
+    <p class="asagi" data-isim style="--i:5">Aşağı kaydırın</p>
+  </section>
+
+  <section class="bolum davet" aria-label="Davet">
+    <svg class="susleme belir" width="160" height="30" aria-hidden="true"><use href="#s-tuy"/></svg>
+    <p class="metin belir" data-v="davetMetni"></p>
+    <dl class="aileler belir" id="aileler"></dl>
+  </section>
+
+  <section class="bolum" aria-labelledby="b-tarih">
+    <h2 class="belir" id="b-tarih">Düğün Günümüz</h2>
+    <div class="madalyon belir"><img src="img/madalyon.webp" alt="" width="500" height="500"><div id="madalyon"></div></div>
+    <p class="gunsaat belir" id="gunsaat"></p>
+    <button class="dugme belir" id="takvim" type="button" hidden>Takvime Ekle</button>
+  </section>
+
+  <section class="bolum konum" aria-labelledby="b-konum">
+    <h2 class="belir" id="b-konum">Konum</h2>
+    <div class="harita belir" id="harita"></div>
+    <div class="belir" id="mekan"></div>
+  </section>
+
+  <section class="bolum" aria-labelledby="b-sayac">
+    <svg class="susleme belir" width="160" height="30" aria-hidden="true"><use href="#s-halka"/></svg>
+    <h2 class="belir" id="b-sayac">Geri Sayım</h2>
+    <div class="belir" id="sayac" style="width:100%"></div>
+  </section>
+
+  <section class="bolum" aria-labelledby="b-akis">
+    <svg class="susleme belir" width="160" height="30" aria-hidden="true"><use href="#s-tuy"/></svg>
+    <h2 class="belir" id="b-akis">Günün Akışı</h2>
+    <ol class="akis belir" id="akis"></ol>
+  </section>
+
+  <section class="bolum" id="fotolar" aria-labelledby="b-foto" hidden>
+    <h2 class="belir" id="b-foto">Bizden Kareler</h2>
+    <div class="galeri belir" id="galeri"></div>
+  </section>
+
+  <section class="bolum katilim" aria-labelledby="b-katilim">
+    <h2 class="belir" id="b-katilim">Katılım</h2>
+    <p class="belir yakinda" id="katilimyok" hidden>Katılım yanıtlarınızı yakında buradan alacağız.</p>
+    <form class="belir" id="form" novalidate hidden>
+      <div><label for="adsoyad">Ad soyad</label>
+        <input class="alan" id="adsoyad" name="adsoyad" autocomplete="name" maxlength="80" aria-describedby="h-ad" required>
+        <p class="hata" id="h-ad" hidden>Adınızı ve soyadınızı yazın.</p></div>
+      <fieldset aria-describedby="h-kat"><legend>Katılım durumunuz</legend>
+        <div class="secim">
+          <label><input type="radio" name="durum" value="evet" required><span>Katılıyorum</span></label>
+          <label><input type="radio" name="durum" value="hayir"><span>Katılamıyorum</span></label>
+        </div>
+        <p class="hata" id="h-kat" hidden>Katılıp katılamayacağınızı seçin.</p></fieldset>
+      <div id="kisialan"><label for="kisi">Kişi sayısı</label>
+        <select class="alan" id="kisi" name="kisi"></select></div>
+      <div><label for="not">Notunuz (isteğe bağlı)</label>
+        <textarea class="alan" id="not" name="not" maxlength="400"></textarea></div>
+      <button class="dugme" type="submit">WhatsApp ile Gönder</button>
+      <p class="bilgi" id="f-durum" role="status">Mesajınız hazırlanır, göndermek size kalır.</p>
+    </form>
+  </section>
+
+  <section class="bolum hediye" id="hediye" aria-labelledby="b-hediye" hidden>
+    <svg class="susleme belir" width="160" height="30" aria-hidden="true"><use href="#s-halka"/></svg>
+    <h2 class="belir" id="b-hediye">Hediye Hesabı</h2>
+    <p class="belir" id="hesap"></p>
+    <p class="iban belir" id="iban"></p>
+    <button class="dugme belir" id="kopyala" type="button">IBAN'ı Kopyala</button>
+    <p class="durum" id="k-durum" role="status"></p>
+  </section>
+
+  <section class="bolum kapanis" aria-label="Kapanış">
+    <img class="kugu belir" src="img/kugular.webp" width="720" height="888" alt="">
+    <p class="soz belir" data-v="kapanis"></p>
+    <p class="imza belir"><span data-v="gelin">Sena</span> <span class="ve">ve</span> <span data-v="damat">Alperen</span></p>
+    <p class="t belir" id="sontarih"></p>
+  </section>
+</main>
+
+<button class="muzik" id="muzik" type="button" aria-label="Müzik" aria-pressed="false" hidden>
+  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="16.500" cy="16" r="2.500"/><path class="cizgi" d="M3 3l18 18"/></svg>
+</button>
+
+<dialog id="buyuk" aria-label="Fotoğraf"><img id="b-img" alt=""><button class="once" type="button" aria-label="Önceki fotoğraf">‹</button><button class="kapat" type="button" aria-label="Kapat">×</button><button class="sonra" type="button" aria-label="Sonraki fotoğraf">›</button></dialog>
+
+<div class="sahne" id="sahne">
+  <div class="ic">
+    <div class="kanat sol"><img src="img/kapi-sol.webp" alt="" fetchpriority="high"><i></i></div>
+    <div class="kanat sag"><img src="img/kapi-sag.webp" alt="" fetchpriority="high"><i></i></div>
+    <span class="halka" style="--i:0"></span><span class="halka" style="--i:1"></span><span class="halka" style="--i:2"></span>
+    <div class="muhur"><b></b><img src="img/muhur.webp" alt=""></div>
+    <div class="ac"><span class="su"></span><span class="su"></span><span class="su"></span><button class="dugme" id="ac" type="button" style="position:relative">Davetiyeyi Aç</button></div>
+    <div class="tuyler" id="tuyler"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id), kok = document.documentElement;
+  // Boş ya da [köşeli parantezli] değer "henüz belli değil" sayılır
+  const v = x => { const s = String(x ?? "").trim(); return !s || /^\[.*\]$/.test(s) ? "" : s; };
+  const el = (etiket, metin, sinif) => { const e = document.createElement(etiket); if (metin != null) e.textContent = metin; if (sinif) e.className = sinif; return e; };
+  const sade = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const AYLAR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  const GUNLER = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+  const iki = n => String(n).padStart(2, "0");
+  const gelin = v(DAVET.gelin), damat = v(DAVET.damat);
+
+  document.title = `${gelin} & ${damat} Evleniyor`;
+  document.querySelectorAll("[data-v]").forEach(e => e.textContent = v(DAVET[e.dataset.v]));
+
+  /* ---- Tarih (Türkiye saati, UTC+3) ---- */
+  const tarih = (() => {
+    const t = v(DAVET.tarih).match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/); if (!t) return null;
+    const [g, a, y] = [+t[1], +t[2], +t[3]], d = new Date(Date.UTC(y, a - 1, g));
+    if (d.getUTCMonth() !== a - 1 || d.getUTCDate() !== g) return null;
+    const s = v(DAVET.saat).match(/^([01]?\d|2[0-3])[:.]([0-5]\d)$/);
+    const gece = d.getTime() - 3 * 36e5;
+    return { g, a, y, hafta: GUNLER[d.getUTCDay()], saat: s ? `${iki(s[1])}:${s[2]}` : "", gunSonu: gece + 864e5, an: gece + (s ? (+s[1] * 60 + +s[2]) * 6e4 : 0) };
+  })();
+  const tarihYazi = tarih ? `${tarih.g} ${AYLAR[tarih.a - 1]} ${tarih.y}` : "";
+  if (tarih) {
+    $("madalyon").append(el("div", tarih.g, "gun"), el("div", AYLAR[tarih.a - 1], "ay"), el("div", tarih.y, "yil"));
+    $("gunsaat").textContent = tarih.hafta + (tarih.saat ? `, saat ${tarih.saat}` : "");
+    $("takvim").hidden = false;
+    $("sontarih").textContent = tarihYazi;
+  } else {
+    $("madalyon").append(el("div", "Tarihimiz", "bos"), el("div", "yakında", "bos"));
+    $("gunsaat").textContent = "Günü ve saati burada paylaşacağız.";
+    $("gunsaat").classList.add("yakinda");
+    $("sontarih").textContent = "Tarihimiz yakında"; $("sontarih").classList.add("yakinda");
+  }
+
+  /* ---- Takvim dosyası ---- */
+  const kacis = s => s.replace(/[\\;,]/g, "\\$&").replace(/\r?\n/g, "\\n");
+  const utc = ms => new Date(ms).toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const katla = satir => { let c = "", n = 0; for (const h of satir) { const b = new TextEncoder().encode(h).length; if (n + b > 73) { c += "\r\n "; n = 1; } c += h; n += b; } return c; };
+  $("takvim").onclick = () => {
+    const gun = ek => { const d = new Date(Date.UTC(tarih.y, tarih.a - 1, tarih.g + ek)); return d.toISOString().slice(0, 10).replace(/-/g, ""); };
+    const yer = [v(DAVET.mekan), v(DAVET.adres)].filter(Boolean).join(", ");
+    const s = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Davetiye//TR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "BEGIN:VEVENT",
+      `UID:${gun(0)}-dugun@davetiye`, `DTSTAMP:${utc(Date.now())}`,
+      ...(tarih.saat ? [`DTSTART:${utc(tarih.an)}`] : [`DTSTART;VALUE=DATE:${gun(0)}`, `DTEND;VALUE=DATE:${gun(1)}`]),
+      `SUMMARY:${kacis(`${gelin} ve ${damat} Düğünü`)}`, ...(yer ? [`LOCATION:${kacis(yer)}`] : []), "END:VEVENT", "END:VCALENDAR"];
+    const u = URL.createObjectURL(new Blob([s.map(katla).join("\r\n") + "\r\n"], { type: "text/calendar;charset=utf-8" }));
+    const a = el("a"); a.href = u; a.download = "dugun.ics"; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(u), 3e4);
+  };
+
+  /* ---- Aileler ---- */
+  const aile = [[gelin, v(DAVET.gelinAilesi)], [damat, v(DAVET.damatAilesi)]].filter(x => x[1]);
+  if (aile.length) aile.forEach(([kim, ad]) => { const d = el("div"); d.append(el("dt", `${kim} için`), el("dd", ad)); $("aileler").append(d); });
+  else $("aileler").replaceWith(Object.assign(el("p", "Ailelerimizin isimleri yakında", "aileler belir yakinda")));
+
+  /* ---- Konum ---- */
+  const mekan = v(DAVET.mekan), adres = v(DAVET.adres), hedef = encodeURIComponent([mekan, adres].filter(Boolean).join(", "));
+  if (hedef) {
+    const f = el("iframe"); f.title = "Mekânın haritası"; f.loading = "lazy"; f.referrerPolicy = "no-referrer-when-downgrade";
+    f.src = `https://www.google.com/maps?q=${hedef}&hl=tr&z=15&output=embed`; $("harita").append(f);
+    if (mekan) $("mekan").append(el("h3", mekan));
+    $("mekan").append(el("address", adres || "Açık adres yakında", adres ? "" : "yakinda"));
+    const a = el("a", "Yol Tarifi Al", "dugme"); a.href = `https://www.google.com/maps/dir/?api=1&destination=${hedef}`; a.target = "_blank"; a.rel = "noopener"; $("mekan").append(a);
+  } else {
+    const b = el("div", null, "bos"), i = el("img"); i.src = "img/tuy.webp"; i.alt = ""; i.width = 72; b.append(i); $("harita").append(b);
+    $("mekan").append(el("h3", "Mekânımız yakında"), el("p", "Adresi ve yol tarifini burada bulacaksınız.", "yakinda"));
+  }
+
+  /* ---- Geri sayım ---- */
+  const kutu = $("sayac"), mesaj = m => kutu.replaceChildren(el("p", m, "sayacmesaj"));
+  if (!tarih) mesaj("Tarihimiz belli olunca geri sayım burada başlayacak.");
+  else {
+    const ad = ["gün", "saat", "dakika", "saniye"], b = ad.map(() => el("b")), s = el("div", null, "sayac");
+    ad.forEach((a, i) => { const d = el("div"); d.append(b[i], el("span", a)); s.append(d); });
+    s.setAttribute("role", "timer"); kutu.append(s);
+    const say = () => {
+      const k = Math.floor((tarih.an - Date.now()) / 1000);
+      if (k <= 0) {
+        if (!tarih.saat && Date.now() < tarih.gunSonu) mesaj("Beklenen gün geldi. Bugün evleniyoruz!");
+        else mesaj("Mutluluğumuza ortak olduğunuz için teşekkür ederiz.");
+        clearInterval(z); return;
+      }
+      [Math.floor(k / 86400), iki(Math.floor(k / 3600) % 24), iki(Math.floor(k / 60) % 60), iki(k % 60)].forEach((x, i) => b[i].textContent = x);
+    };
+    const z = setInterval(say, 1000); say();
+  }
+
+  /* ---- Günün akışı ---- */
+  (DAVET.program || []).filter(p => v(p.baslik)).forEach(p => {
+    const l = el("li"), s = v(p.saat); l.append(el("span", s || "yakında", s ? "s" : "s yakinda"), el("span", v(p.baslik), "b")); $("akis").append(l);
+  });
+  if (!$("akis").children.length) $("akis").replaceWith(el("p", "Programı yakında paylaşacağız.", "yakinda"));
+
+  /* ---- Fotoğraflar ---- */
+  const foto = (DAVET.fotograflar || []).map(f => typeof f === "string" ? { src: f } : f).filter(f => v(f.src));
+  if (foto.length) {
+    $("fotolar").hidden = false; let n = 0; const d = $("buyuk");
+    const goster = i => { n = (i + foto.length) % foto.length; $("b-img").src = foto[n].src; $("b-img").alt = v(foto[n].aciklama) || `Fotoğraf ${n + 1}`; };
+    foto.forEach((f, i) => {
+      const b = el("button"), g = el("img"); b.type = "button"; b.setAttribute("aria-label", `${v(f.aciklama) || `Fotoğraf ${i + 1}`}, büyüt`);
+      g.src = f.src; g.alt = ""; g.loading = "lazy"; b.append(g); b.onclick = () => { goster(i); d.showModal(); }; $("galeri").append(b);
+    });
+    d.querySelector(".kapat").onclick = () => d.close();
+    const [o, s] = [d.querySelector(".once"), d.querySelector(".sonra")]; o.hidden = s.hidden = foto.length < 2;
+    o.onclick = () => goster(n - 1); s.onclick = () => goster(n + 1);
+    d.onclick = e => { if (e.target === d) d.close(); };
+    d.onkeydown = e => { if (e.key === "ArrowLeft") goster(n - 1); if (e.key === "ArrowRight") goster(n + 1); };
+    let x0; d.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
+    d.addEventListener("touchend", e => { const f = e.changedTouches[0].clientX - x0; if (Math.abs(f) > 50) goster(n + (f < 0 ? 1 : -1)); });
+  }
+
+  /* ---- Katılım ---- */
+  let no = v(DAVET.whatsapp).replace(/\D/g, "").replace(/^00/, "");
+  if (/^0\d{10}$/.test(no)) no = "9" + no; else if (/^5\d{9}$/.test(no)) no = "90" + no;
+  const form = $("form"); form.hidden = !no; $("katilimyok").hidden = !!no;
+  for (let i = 1; i <= 10; i++) $("kisi").append(new Option(i, i));
+  form.onchange = () => { $("kisialan").hidden = form.durum.value === "hayir"; if (form.durum.value) $("h-kat").hidden = true; };
+  $("adsoyad").oninput = e => { if (e.target.value.trim()) { $("h-ad").hidden = true; e.target.removeAttribute("aria-invalid"); } };
+  form.onsubmit = e => {
+    e.preventDefault();
+    const ad = $("adsoyad").value.trim(), durum = form.durum.value, not = $("not").value.trim();
+    $("h-ad").hidden = !!ad; $("h-kat").hidden = !!durum; $("adsoyad").setAttribute("aria-invalid", !ad);
+    const git = e => { e.focus({ preventScroll: true }); e.closest("div,fieldset").scrollIntoView({ block: "center", behavior: sade ? "auto" : "smooth" }); };
+    if (!ad) return git($("adsoyad"));
+    if (!durum) return git(form.durum[0]);
+    const m = [`${gelin} ve ${damat} düğünü için katılım yanıtı`, "", `Ad soyad: ${ad}`, `Durum: ${durum === "evet" ? "Katılıyorum" : "Katılamıyorum"}`,
+      ...(durum === "evet" ? [`Kişi sayısı: ${$("kisi").value}`] : []), ...(not ? [`Not: ${not}`] : [])].join("\n");
+    const url = `https://wa.me/${no}?text=${encodeURIComponent(m)}`, w = window.open(url, "_blank");
+    if (w) w.opener = null; else location.href = url;
+    $("f-durum").textContent = "WhatsApp açıldı. Yanıtınızın ulaşması için mesajı gönderin.";
+  };
+
+  /* ---- Hediye hesabı ---- */
+  const iban = v(DAVET.hediye?.iban).replace(/\s/g, "").toUpperCase();
+  if (iban) {
+    $("hediye").hidden = false; $("hesap").textContent = v(DAVET.hediye.hesapSahibi); $("iban").textContent = iban.replace(/(.{4})(?=.)/g, "$1 ");
+    $("kopyala").onclick = async () => {
+      let ok = false;
+      try { await navigator.clipboard.writeText(iban); ok = true; } catch {
+        const t = el("textarea"); t.value = iban; t.style.cssText = "position:fixed;opacity:0"; document.body.append(t); t.select();
+        try { ok = document.execCommand("copy"); } catch {} t.remove(); $("kopyala").focus();
+      }
+      $("k-durum").textContent = ok ? "IBAN kopyalandı" : "Kopyalanamadı. IBAN'a basılı tutup seçin.";
+      setTimeout(() => $("k-durum").textContent = "", 4000);
+    };
+  }
+
+  /* ---- Müzik: yalnızca kapıya dokununca başlar ---- */
+  const md = $("muzik"); let ses = null;
+  if (v(DAVET.muzik)) {
+    ses = new Audio(); ses.preload = "none"; ses.loop = true; ses.src = v(DAVET.muzik);
+    const yaz = () => md.setAttribute("aria-pressed", !ses.paused);
+    ses.onplay = ses.onpause = yaz; ses.onerror = () => md.hidden = true;
+    md.onclick = () => ses.paused ? ses.play().catch(() => {}) : ses.pause();
+    let calar = false;
+    document.addEventListener("visibilitychange", () => { if (document.hidden) { calar = !ses.paused; ses.pause(); } else if (calar) ses.play().catch(() => {}); });
+  }
+
+  /* ---- Kapı ---- */
+  const ana = $("kaydir"), sahne = $("sahne"); ana.inert = true;
+  [[14, 30, 40, -20], [34, 24, -46, 40], [52, 34, 38, 10], [70, 22, -34, -50], [84, 36, 30, 25], [44, 44, -28, 70]].forEach(([x, y, dx, r], i) => {
+    const t = el("img"); t.src = "img/tuy.webp"; t.alt = ""; t.style.cssText = `left:${x - 5}%;top:${y}%;--x:${dx}px;--r:${r}deg;--i:${i};width:${30 + (i * 7) % 20}px`; $("tuyler").append(t);
+  });
+  const izle = () => {
+    const g = new IntersectionObserver(l => l.forEach(e => { if (e.isIntersecting) { e.target.classList.add("gorundu"); g.unobserve(e.target); } }), { root: ana, rootMargin: "0px 0px -12% 0px", threshold: .05 });
+    document.querySelectorAll(".belir").forEach(e => g.observe(e));
+  };
+  let acildi = false;
+  sahne.onclick = () => {
+    if (acildi) return; acildi = true;
+    if (ses) { md.hidden = false; ses.play().catch(() => {}); }
+    kok.classList.add("aciliyor"); if (sade) kok.classList.add("sade");
+    setTimeout(() => {
+      sahne.remove(); ana.inert = false; ana.tabIndex = 0; kok.classList.add("acik"); $("ad").focus({ preventScroll: true }); izle();
+    }, sade ? 380 : 3300);
+  };
+  $("ad").style.outline = "none"; $("ad").style.boxShadow = "none";
+})();
+</script>
+</body>
+</html>
